@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#100811">
+<title>Viti ♥ Shiva — A Little Universe</title>
+<style>
+:root{--pink:#ff8ab7;--rose:#ff477e;--cream:#fff1f5;--muted:#c7a9b7;--bg:#100811}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:radial-gradient(ellipse at 50% 38%,#351326 0%,#1b0d1c 42%,#09070d 100%);color:var(--cream);font-family:Georgia,'Times New Roman',serif;min-height:100vh;overflow-x:hidden}
+#stars,.petals{position:fixed;inset:0;pointer-events:none;z-index:0}
+.wrap{position:relative;z-index:1;max-width:900px;margin:auto;padding:28px 20px 70px;text-align:center}
+.eyebrow{font:11px/1.4 system-ui,sans-serif;letter-spacing:.38em;text-transform:uppercase;color:#eaa7c3;margin-top:14px}
+h1{font-weight:400;font-size:clamp(43px,10vw,86px);line-height:.98;margin:20px 0 10px;letter-spacing:-.055em}
+h1 span{color:var(--pink);font-style:italic}
+.sub{font:14px/1.7 system-ui,sans-serif;color:#d8b8c7;letter-spacing:.05em}
+.scene{height:330px;max-width:520px;margin:8px auto 0;position:relative;display:grid;place-items:center;perspective:900px}
+.glow{position:absolute;width:230px;height:230px;border-radius:50%;background:#ff4e8a;filter:blur(75px);opacity:.22;animation:pulse 4s ease-in-out infinite}
+.rose{position:relative;width:220px;height:260px;transform-style:preserve-3d;animation:float 5s ease-in-out infinite}
+.stem{position:absolute;left:108px;top:125px;width:5px;height:132px;background:linear-gradient(90deg,#174b37,#4e9b68,#153d30);border-radius:100%;transform:rotate(4deg);box-shadow:0 0 15px #398c62}
+.leaf{position:absolute;top:184px;left:70px;width:65px;height:27px;background:linear-gradient(135deg,#4d9a68,#164c36);border-radius:100% 0 100% 0;transform:rotate(-22deg);box-shadow:0 0 12px #24613e}
+.leaf.two{left:107px;top:211px;transform:scaleX(-1) rotate(-25deg);width:58px}
+.bloom{position:absolute;left:40px;top:12px;width:140px;height:140px;filter:drop-shadow(0 8px 18px #ff4d8870);animation:turn 18s linear infinite}
+.petal{position:absolute;left:50%;top:50%;width:69px;height:100px;transform-origin:50% 88%;border-radius:55% 55% 45% 45%;background:radial-gradient(ellipse at 50% 75%,#9d174d 0%,#ed3979 43%,#ff9cbd 78%,#ffd4e2 100%);border:1px solid #ffb4cd66;box-shadow:inset 0 -8px 15px #7c123c55}
+.petal:nth-child(1){transform:translate(-50%,-88%) rotate(0deg)}
+.petal:nth-child(2){transform:translate(-50%,-88%) rotate(45deg) scale(.92)}
+.petal:nth-child(3){transform:translate(-50%,-88%) rotate(90deg) scale(.92)}
+.petal:nth-child(4){transform:translate(-50%,-88%) rotate(135deg) scale(.92)}
+.petal:nth-child(5){transform:translate(-50%,-88%) rotate(180deg) scale(.92)}
+.petal:nth-child(6){transform:translate(-50%,-88%) rotate(225deg) scale(.92)}
+.petal:nth-child(7){transform:translate(-50%,-88%) rotate(270deg) scale(.92)}
+.petal:nth-child(8){transform:translate(-50%,-88%) rotate(315deg) scale(.92)}
+.petal.center{width:57px;height:72px;z-index:3;background:radial-gradient(ellipse at 50% 70%,#9b1749,#f04a83 62%,#ffb4cd);transform:translate(-50%,-78%) rotate(25deg)}
+@keyframes float{50%{transform:translateY(-12px) rotateY(8deg)}}
+@keyframes turn{to{transform:rotate(360deg)}}
+@keyframes pulse{50%{opacity:.38;transform:scale(1.18)}}
+.rule{width:70px;height:1px;background:linear-gradient(90deg,transparent,#f38bb2,transparent);margin:8px auto 24px}
+.names{font-size:clamp(25px,6vw,39px);letter-spacing:.12em;margin:0;color:#ffe5ef}
+.names b{font-weight:400;color:var(--pink)}
+.tagline{font-size:18px;font-style:italic;color:#f5bfd2;margin:12px 0 28px}
+button{border:1px solid #f38bb277;background:linear-gradient(135deg,#8c244f88,#40172f88);color:#fff2f7;border-radius:999px;padding:14px 23px;font:13px system-ui,sans-serif;letter-spacing:.12em;text-transform:uppercase;cursor:pointer;transition:.25s;backdrop-filter:blur(8px)}
+button:hover{transform:translateY(-3px);box-shadow:0 8px 28px #ff4d8840;border-color:#ff9cbd}
+.letter{max-width:620px;margin:0 auto;max-height:0;opacity:0;overflow:hidden;transition:max-height 1s ease,opacity .8s ease,margin .8s ease}
+.letter.open{max-height:440px;opacity:1;margin:30px auto 0}
+.paper{padding:27px 25px;border:1px solid #f2a6c366;border-radius:18px;background:linear-gradient(145deg,#341727cc,#1b1020ee);box-shadow:0 18px 70px #0007;text-align:left}
+.paper h2{font-weight:400;font-size:28px;color:#ffb4ce;margin:0 0 15px}
+.paper p{font:15px/1.9 system-ui,sans-serif;color:#f1d9e4;margin:10px 0}
+.sign{font-style:italic;color:#ff9cbd!important;text-align:right;margin-top:20px!important}
+.footer{margin-top:55px;color:#9d7c8e;font:10px system-ui,sans-serif;letter-spacing:.22em;text-transform:uppercase}
+.heart{position:fixed;z-index:3;pointer-events:none;color:#ff80ad;animation:rise 2.6s ease-out forwards;text-shadow:0 0 15px #ff4d88}
+@keyframes rise{0%{opacity:0;transform:translateY(0) scale(.5)}15%{opacity:1}100%{opacity:0;transform:translateY(-170px) scale(1.5) rotate(18deg)}}
+@media(max-width:480px){.scene{height:290px}.rose{transform:scale(.88)}.paper{padding:22px 18px}}
+</style>
+</head>
+<body>
+<canvas id="stars"></canvas><div class="petals" id="petals"></div>
+<main class="wrap">
+  <div class="eyebrow">a little universe made of love</div>
+  <h1>Somewhere between<br><span>you & me</span></h1>
+  <div class="sub">there is a whole universe with just two names.</div>
+  <div class="scene" aria-label="A glowing pink rose">
+    <div class="glow"></div>
+    <div class="rose">
+      <div class="stem"></div><div class="leaf"></div><div class="leaf two"></div>
+      <div class="bloom">
+        <i class="petal"></i><i class="petal"></i><i class="petal"></i><i class="petal"></i>
+        <i class="petal"></i><i class="petal"></i><i class="petal"></i><i class="petal"></i><i class="petal center"></i>
+      </div>
+    </div>
+  </div>
+  <div class="rule"></div>
+  <div class="names">VITI <b>♥</b> SHIVA</div>
+  <div class="tagline">Viti loves Shiva. And that's the whole story. 🤭</div>
+  <button id="openBtn">Open your little letter ✦</button>
+  <section class="letter" id="letter">
+    <div class="paper">
+      <h2>For my favourite person, Viti 🪷</h2>
+      <p>Some people make ordinary days feel a little more special. You are that kind of person.</p>
+      <p>Even when miles sit between two places, a little thought, a silly smile, and a simple “how was your day?” can make the distance feel smaller.</p>
+      <p>So here's a tiny reminder: you are appreciated, you are precious, and you make Shiva's world brighter in your own way.</p>
+      <p class="sign">Always cheering for us,<br>— Shiva ♡</p>
+    </div>
+  </section>
+  <div class="footer">two names · one tiny universe · made with care</div>
+</main>
+<script>
+const canvas=document.getElementById('stars'),ctx=canvas.getContext('2d');let stars=[];
+function resize(){canvas.width=innerWidth*devicePixelRatio;canvas.height=innerHeight*devicePixelRatio;canvas.style.width=innerWidth+'px';canvas.style.height=innerHeight+'px';ctx.setTransform(devicePixelRatio,0,0,devicePixelRatio,0,0);stars=Array.from({length:100},()=>({x:Math.random()*innerWidth,y:Math.random()*innerHeight,r:Math.random()*1.5+.3,a:Math.random()*.65+.15,s:Math.random()*.012+.003}))}
+function draw(){ctx.clearRect(0,0,innerWidth,innerHeight);stars.forEach(p=>{p.a+=Math.sin(Date.now()*p.s)*.003;ctx.beginPath();ctx.arc(p.x,p.y,p.r,0,Math.PI*2);ctx.fillStyle=`rgba(255,205,225,${Math.max(.1,p.a)})`;ctx.fill()});requestAnimationFrame(draw)}
+addEventListener('resize',resize);resize();draw();
+document.getElementById('openBtn').addEventListener('click',()=>{document.getElementById('letter').classList.toggle('open');document.getElementById('openBtn').textContent=document.getElementById('letter').classList.contains('open')?'Close the letter ✦':'Open your little letter ✦';burst(innerWidth/2,innerHeight*.72,12)});
+function burst(x,y,n=8){for(let i=0;i<n;i++){let e=document.createElement('span');e.className='heart';e.textContent=['♥','♡','✦'][Math.floor(Math.random()*3)];e.style.left=(x+(Math.random()-.5)*100)+'px';e.style.top=(y+(Math.random()-.5)*30)+'px';e.style.fontSize=(13+Math.random()*18)+'px';document.body.appendChild(e);setTimeout(()=>e.remove(),2700)}}
+document.addEventListener('click',e=>{if(e.target.tagName!=='BUTTON')burst(e.clientX,e.clientY,4)});
+</script>
+</body></html>
